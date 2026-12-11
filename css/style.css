@@ -777,23 +777,23 @@ h2 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-  max-width: 960px;
+  max-width: 820px;
   margin: 0 auto;
 }
 .partenaires li {
   flex: 0 1 calc(50% - 7px);
-  max-width: 172px;
+  max-width: 136px;
 }
 @media (min-width: 640px) {
-  .partenaires { gap: 18px; }
-  .partenaires li { flex: 0 1 172px; }
+  .partenaires { gap: 16px; }
+  .partenaires li { flex: 0 1 136px; }
 }
 .partenaire-tuile {
   display: flex;
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1;
-  padding: 10px;
+  padding: 12px;
   background: var(--blanc);
   border: 1px solid var(--filet);
   border-radius: 3px;
