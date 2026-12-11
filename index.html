@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,14 +29,19 @@
         <span class="marque-nom">24 Pour Christ</span>
         <span class="marque-edition">Édition 2026</span>
       </a>
-      <nav class="menu" aria-label="Navigation principale">
+      <nav class="menu" id="menu-principal" aria-label="Navigation principale">
         <a href="#evenement">L'événement</a>
         <a href="#programme">Programme</a>
         <a href="#dresscode">Dress code</a>
         <a href="#partenaires">Partenaires</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="bouton bouton-or bouton-petit" href="#inscription">S'inscrire</a>
+      <div class="entete-actions">
+        <a class="bouton bouton-or bouton-petit" href="#inscription">S'inscrire</a>
+        <button type="button" class="menu-bouton" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -44,11 +49,15 @@
 
     <!-- Accueil -->
     <section class="hero" id="accueil">
+      <div class="hero-fond" aria-hidden="true">
+        <div class="hero-trame"></div>
+        <div class="hero-lueur hero-lueur-1"></div>
+        <div class="hero-lueur hero-lueur-2"></div>
+      </div>
       <div class="conteneur hero-interieur">
         <img class="hero-logo" src="images/logo.png" alt="24 Pour Christ – Édition 2026" width="560" height="397">
 
         <p class="hero-type">Dîner de gala &nbsp;·&nbsp; Entrée gratuite &nbsp;·&nbsp; Tombola</p>
-        <p class="hero-slogan">Jeunesse lève-toi et sois éclairée</p>
 
         <p class="hero-quand">
           <span id="hero-date">24 décembre 2026</span>
@@ -161,7 +170,7 @@
           </div>
 
           <figure class="dc-visuel" id="dc-visuel-bloc" hidden>
-            <img id="dc-visuel" alt="Exemples de tenues pour la soirée : costume noir et robe bordeaux" loading="lazy">
+            <img id="dc-visuel" alt="Exemples de tenues pour la soirée : costume noir et robe bordeaux">
           </figure>
         </div>
       </div>

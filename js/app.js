@@ -148,11 +148,16 @@
     if (ev.dresscodeNote) { n.textContent = ev.dresscodeNote; n.hidden = false; } else n.hidden = true;
 
     var bloc = $('dc-visuel-bloc'), img = $('dc-visuel'), dc = $('dc');
-    if (ev.dresscodeVisuel) {
-      var src = /^https?:/i.test(ev.dresscodeVisuel) ? ev.dresscodeVisuel : 'images/' + ev.dresscodeVisuel;
+    var visuel = ev.dresscodeVisuel ? String(ev.dresscodeVisuel).trim() : '';
+    if (visuel) {
+      var src = /^https?:/i.test(visuel) ? visuel : 'images/' + visuel;
       img.onerror = function () { bloc.hidden = true; dc.classList.remove('dc-avec-visuel'); };
       img.onload = function () { bloc.hidden = false; dc.classList.add('dc-avec-visuel'); };
       img.src = src;
+      if (img.complete && img.naturalWidth > 0) {
+        bloc.hidden = false;
+        dc.classList.add('dc-avec-visuel');
+      }
     } else {
       bloc.hidden = true;
       dc.classList.remove('dc-avec-visuel');
@@ -485,10 +490,10 @@
   function attendrePolices() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     var chargement = Promise.all([
-      document.fonts.load('800 60px "Playfair Display"'),
+      document.fonts.load('800 60px "Montserrat"'),
       document.fonts.load('700 30px "Montserrat"'),
-      document.fonts.load('800 30px "Montserrat"'),
-      document.fonts.load('600 30px "Montserrat"')
+      document.fonts.load('600 30px "Montserrat"'),
+      document.fonts.load('400 30px "Montserrat"')
     ]).catch(function () {});
     var delai = new Promise(function (r) { setTimeout(r, 4000); });
     return Promise.race([chargement, delai]);
@@ -525,8 +530,8 @@
   function peindre(logo, photo, p) {
     var c = $('inv-canvas'), g = c.getContext('2d');
     var W = 1080, H = 1620, cx = W / 2;
-    var TITRE = '"Playfair Display", Georgia, serif';
-    var CORPS = '"Montserrat", Arial, sans-serif';
+    var TITRE = '"Montserrat", "Helvetica Neue", Arial, sans-serif';
+    var CORPS = '"Montserrat", "Helvetica Neue", Arial, sans-serif';
 
     g.clearRect(0, 0, W, H);
     g.fillStyle = ROUGE;
@@ -701,9 +706,34 @@
   }
 
   /* ==========================================================
-     8. DÉMARRAGE
+     8. MENU MOBILE & DÉMARRAGE
      ========================================================== */
+  function initMenuMobile() {
+    var btn = $('btn-menu'), nav = $('menu-principal');
+    if (!btn || !nav) return;
+    function fermer() {
+      nav.classList.remove('ouvert');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Ouvrir le menu');
+    }
+    btn.addEventListener('click', function () {
+      var ouvert = nav.classList.toggle('ouvert');
+      btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      btn.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') fermer();
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('ouvert') && !nav.contains(e.target) && !btn.contains(e.target)) fermer();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('ouvert')) fermer();
+    });
+  }
+
   PC.pret(function () {
+    initMenuMobile();
     $('f-district').addEventListener('change', majAssemblees);
     $('form-inscription').addEventListener('submit', envoyerInscription);
     $('form-retrouver').addEventListener('submit', retrouver);
