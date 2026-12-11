@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 Pour Christ – Édition 2026 | Dîner de gala</title>
+  <meta name="description" content="Dîner de gala du Ministère de la Jeunesse de l'EPICI, Secteur d'Abobo-Samaké. Entrée gratuite avec tombola. Inscrivez-vous pour recevoir votre invitation et votre numéro de table.">
+  <meta name="theme-color" content="#7D0000">
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="lien-evitement" href="#inscription">Aller au formulaire d'inscription</a>
+
+  <!-- Bandeau d'annonce (rempli depuis le Sheet, masqué s'il est vide) -->
+  <div class="annonce" id="annonce" hidden>
+    <p id="annonce-texte"></p>
+  </div>
+
+  <!-- En-tête -->
+  <header class="entete" id="haut">
+    <div class="conteneur entete-interieur">
+      <a class="marque" href="#accueil" aria-label="24 Pour Christ – Accueil">
+        <span class="marque-nom">24 Pour Christ</span>
+        <span class="marque-edition">Édition 2026</span>
+      </a>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="#evenement">L'événement</a>
+        <a href="#programme">Programme</a>
+        <a href="#dresscode">Dress code</a>
+        <a href="#partenaires">Partenaires</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="bouton bouton-or bouton-petit" href="#inscription">S'inscrire</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Accueil -->
+    <section class="hero" id="accueil">
+      <div class="conteneur hero-interieur">
+        <img class="hero-logo" src="images/logo.png" alt="24 Pour Christ – Édition 2026" width="560" height="397">
+
+        <p class="hero-type">Dîner de gala &nbsp;·&nbsp; Entrée gratuite &nbsp;·&nbsp; Tombola</p>
+        <p class="hero-slogan">Jeunesse lève-toi et sois éclairée</p>
+
+        <p class="hero-quand">
+          <span id="hero-date">24 décembre 2026</span>
+          <span class="separateur" aria-hidden="true"></span>
+          <span id="hero-heure">20h30</span>
+        </p>
+        <p class="hero-lieu"><span id="hero-lieu">Temple de la Bénédiction</span>, <span id="hero-adresse">Abobo Samaké, carrefour 2 Cocotiers</span></p>
+
+        <div class="compte" id="compte" role="timer" aria-label="Compte à rebours avant l'événement">
+          <div class="compte-bloc"><span class="compte-chiffre" id="cd-jours">--</span><span class="compte-unite">jours</span></div>
+          <div class="compte-bloc"><span class="compte-chiffre" id="cd-heures">--</span><span class="compte-unite">heures</span></div>
+          <div class="compte-bloc"><span class="compte-chiffre" id="cd-minutes">--</span><span class="compte-unite">minutes</span></div>
+          <div class="compte-bloc"><span class="compte-chiffre" id="cd-secondes">--</span><span class="compte-unite">secondes</span></div>
+        </div>
+        <p class="compte-fin" id="compte-fin" hidden>Le grand soir est arrivé.</p>
+
+        <div class="hero-actions">
+          <a class="bouton bouton-or" href="#inscription">Je m'inscris</a>
+          <a class="bouton bouton-contour" href="#retrouver">Déjà inscrit(e) ?</a>
+        </div>
+        <p class="hero-places" id="hero-places" hidden></p>
+      </div>
+    </section>
+
+    <!-- L'événement -->
+    <section class="section" id="evenement">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">L'événement</p>
+          <h2>Une soirée pour la jeunesse</h2>
+        </div>
+
+        <div class="deux-colonnes">
+          <div class="texte-riche">
+            <p>Le Ministère de la Jeunesse de l'EPICI, Secteur d'Abobo-Samaké, vous convie à son dîner de gala. Une soirée de rencontre, de louange et de partage, ouverte à toute la jeunesse de nos assemblées.</p>
+            <p>L'entrée est gratuite et une tombola est au programme. Les places sont limitées : l'inscription est nécessaire. Elle vous donne un code d'invitation personnel et votre numéro de table.</p>
+            <blockquote class="verset">
+              <p>« Être rempli de la connaissance de Dieu »</p>
+            </blockquote>
+          </div>
+
+          <dl class="faits">
+            <div class="fait">
+              <dt>Date</dt>
+              <dd id="ev-date">Jeudi 24 décembre 2026</dd>
+            </div>
+            <div class="fait">
+              <dt>Heure</dt>
+              <dd id="ev-heure">20h30</dd>
+            </div>
+            <div class="fait">
+              <dt>Lieu</dt>
+              <dd><span id="ev-lieu">Temple de la Bénédiction</span><br><span class="discret" id="ev-adresse">Abobo Samaké, carrefour 2 Cocotiers</span></dd>
+            </div>
+            <div class="fait">
+              <dt>Entrée</dt>
+              <dd>Gratuite, avec tombola</dd>
+            </div>
+            <div class="fait">
+              <dt>Organisation</dt>
+              <dd>Ministère de la Jeunesse de l'EPICI<br><span class="discret">Secteur d'Abobo-Samaké</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme -->
+    <section class="section section-teinte" id="programme">
+      <div class="conteneur conteneur-etroit">
+        <div class="entete-section">
+          <p class="surtitre">Programme</p>
+          <h2>Le déroulé de la soirée</h2>
+        </div>
+        <ol class="programme" id="liste-programme">
+          <li class="programme-vide">Le programme sera communiqué prochainement.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Dress code -->
+    <section class="section" id="dresscode">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Dress code</p>
+          <h2>Une tenue aux couleurs de la soirée</h2>
+        </div>
+
+        <div class="dc" id="dc">
+          <div class="dc-texte">
+            <ul class="pastilles" aria-label="Couleurs de la soirée">
+              <li><span class="pastille pastille-blanc"></span>Blanc</li>
+              <li><span class="pastille pastille-rouge"></span>Rouge</li>
+              <li><span class="pastille pastille-or"></span>Or</li>
+              <li><span class="pastille pastille-noir"></span>Noir</li>
+            </ul>
+
+            <div class="dc-tenues">
+              <div class="dc-tenue" id="dc-hommes-bloc" hidden>
+                <h3>Messieurs</h3>
+                <p id="dc-hommes"></p>
+              </div>
+              <div class="dc-tenue" id="dc-femmes-bloc" hidden>
+                <h3>Dames</h3>
+                <p id="dc-femmes"></p>
+              </div>
+            </div>
+
+            <p class="dc-note" id="dc-note" hidden></p>
+          </div>
+
+          <figure class="dc-visuel" id="dc-visuel-bloc" hidden>
+            <img id="dc-visuel" alt="Exemples de tenues pour la soirée : costume noir et robe bordeaux" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inscription -->
+    <section class="section section-rouge" id="inscription">
+      <div class="conteneur conteneur-etroit">
+        <div class="entete-section entete-clair">
+          <p class="surtitre">Inscription</p>
+          <h2>Réservez votre place</h2>
+          <p class="chapeau" id="ins-chapeau">Remplissez le formulaire : vous recevrez immédiatement votre code d'invitation, votre numéro de table et votre invitation à télécharger.</p>
+        </div>
+
+        <!-- Inscriptions closes -->
+        <div class="carte-fermee" id="ins-fermee" hidden>
+          <h3 id="ins-fermee-titre">Les inscriptions sont closes</h3>
+          <p id="ins-fermee-texte"></p>
+        </div>
+
+        <!-- Formulaire -->
+        <form class="formulaire" id="form-inscription" novalidate autocomplete="on">
+          <p class="places-restantes" id="places-restantes" hidden></p>
+
+          <div class="champ">
+            <label for="f-nom">Nom</label>
+            <input type="text" id="f-nom" name="nom" maxlength="60" autocomplete="family-name" required>
+          </div>
+
+          <div class="champ">
+            <label for="f-prenoms">Prénoms</label>
+            <input type="text" id="f-prenoms" name="prenoms" maxlength="80" autocomplete="given-name" required>
+          </div>
+
+          <fieldset class="champ champ-genre">
+            <legend>Genre</legend>
+            <div class="choix-genre">
+              <label class="choix">
+                <input type="radio" name="genre" value="Homme" required>
+                <span>Homme</span>
+              </label>
+              <label class="choix">
+                <input type="radio" name="genre" value="Femme">
+                <span>Femme</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="champ">
+            <label for="f-district">District</label>
+            <select id="f-district" name="district" required>
+              <option value="">Chargement…</option>
+            </select>
+          </div>
+
+          <div class="champ" id="champ-assemblee" hidden>
+            <label for="f-assemblee">Assemblée</label>
+            <select id="f-assemblee" name="assemblee">
+              <option value="">Choisissez d'abord un district</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label for="f-whatsapp">Numéro WhatsApp</label>
+            <input type="tel" id="f-whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" required>
+            <p class="aide">Un seul numéro par inscription. C'est avec lui que vous retrouverez votre invitation.</p>
+          </div>
+
+          <div class="champ">
+            <span class="etiquette">Photo <em>(facultative)</em></span>
+            <div class="photo-zone">
+              <div class="photo-apercu" id="photo-apercu" aria-hidden="true"></div>
+              <div class="photo-actions">
+                <label class="bouton bouton-contour bouton-petit" for="f-photo" id="photo-choisir">Ajouter une photo</label>
+                <button type="button" class="lien-bouton" id="photo-retirer" hidden>Retirer la photo</button>
+              </div>
+              <input type="file" id="f-photo" accept="image/*" class="invisible">
+            </div>
+            <p class="aide">Elle apparaîtra sur votre invitation et facilitera votre accueil à l'entrée. Choisissez un portrait net, visage de face.</p>
+          </div>
+
+          <!-- Champ anti-robot : doit rester vide -->
+          <div class="piege" aria-hidden="true">
+            <label for="f-hp">Ne pas remplir ce champ</label>
+            <input type="text" id="f-hp" name="site" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consentement">
+            <input type="checkbox" id="f-consentement" name="consentement" required>
+            <span>J'accepte que mon nom, mon numéro WhatsApp et ma photo soient utilisés par le Ministère de la Jeunesse de l'EPICI, Secteur d'Abobo-Samaké, uniquement pour l'organisation de cet événement et la gestion de mon invitation.</span>
+          </label>
+
+          <p class="erreur" id="form-erreur" role="alert" hidden></p>
+
+          <button type="submit" class="bouton bouton-or bouton-plein" id="btn-inscrire">Valider mon inscription</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Déjà inscrit(e) ? -->
+    <section class="section section-teinte" id="retrouver">
+      <div class="conteneur conteneur-etroit">
+        <div class="entete-section">
+          <p class="surtitre">Déjà inscrit(e) ?</p>
+          <h2>Retrouvez votre invitation</h2>
+          <p class="chapeau">Saisissez le numéro WhatsApp utilisé lors de l'inscription pour revoir votre code, votre table et télécharger à nouveau votre invitation.</p>
+        </div>
+
+        <form class="formulaire formulaire-clair formulaire-ligne" id="form-retrouver" novalidate>
+          <div class="champ">
+            <label for="r-whatsapp">Numéro WhatsApp</label>
+            <input type="tel" id="r-whatsapp" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" required>
+          </div>
+          <button type="submit" class="bouton bouton-rouge" id="btn-retrouver">Retrouver</button>
+          <p class="erreur erreur-claire" id="retrouver-erreur" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="section" id="partenaires" hidden>
+      <div class="conteneur">
+        <div class="entete-section entete-centre">
+          <p class="surtitre">Partenaires</p>
+          <h2>Ils nous accompagnent</h2>
+        </div>
+        <ul class="partenaires" id="liste-partenaires"></ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-noir" id="contact">
+      <div class="conteneur">
+        <div class="deux-colonnes deux-colonnes-contact">
+          <div>
+            <p class="surtitre">Contact</p>
+            <h2>Renseignements et partenariats</h2>
+            <p class="chapeau">Une question sur l'événement, ou l'envie de vous associer à cette soirée ? Appelez-nous ou écrivez-nous sur WhatsApp.</p>
+          </div>
+          <ul class="contacts">
+            <li>
+              <a class="contact-ligne" id="ct-1" href="tel:+2250768273705">+225 07 68 27 37 05</a>
+              <a class="contact-wa" id="ct-1-wa" href="https://wa.me/2250768273705" target="_blank" rel="noopener">WhatsApp</a>
+            </li>
+            <li>
+              <a class="contact-ligne" id="ct-2" href="tel:+2250779506428">+225 07 79 50 64 28</a>
+              <a class="contact-wa" id="ct-2-wa" href="https://wa.me/2250779506428" target="_blank" rel="noopener">WhatsApp</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-interieur">
+      <p class="pied-slogan">Jeunesse lève-toi et sois éclairée</p>
+      <p>Ministère de la Jeunesse de l'EPICI<br>Église de Pentecôte Internationale de Côte d'Ivoire · Secteur d'Abobo-Samaké</p>
+      <p class="pied-petit">© 2026 24 Pour Christ</p>
+    </div>
+  </footer>
+
+  <!-- Fenêtre : invitation (inscription réussie ou invitation retrouvée) -->
+  <div class="voile" id="modal" hidden>
+    <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="inv-titre" tabindex="-1">
+      <button type="button" class="fenetre-fermer" id="inv-fermer" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+
+      <p class="surtitre" id="inv-surtitre">Inscription confirmée</p>
+      <h2 id="inv-titre">Votre invitation</h2>
+
+      <div class="inv-resume">
+        <div><span class="inv-etiquette">Code</span><strong id="inv-code">—</strong></div>
+        <div><span class="inv-etiquette">Table</span><strong id="inv-table">—</strong></div>
+      </div>
+
+      <div class="inv-visuel">
+        <canvas id="inv-canvas" width="1080" height="1620" aria-label="Votre invitation avec votre code et votre QR code"></canvas>
+      </div>
+
+      <div class="inv-actions">
+        <button type="button" class="bouton bouton-rouge bouton-plein" id="inv-telecharger">Télécharger l'invitation</button>
+        <a class="bouton bouton-whatsapp bouton-plein" id="inv-whatsapp" href="#" target="_blank" rel="noopener">Recevoir sur WhatsApp</a>
+      </div>
+      <p class="inv-note">Conservez votre code : il vous sera demandé à l'entrée, avec votre QR code. Vous pourrez toujours retrouver votre invitation avec votre numéro WhatsApp.</p>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">Ce site a besoin de JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</p>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

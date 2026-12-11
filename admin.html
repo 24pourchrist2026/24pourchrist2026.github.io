@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organisation | 24 Pour Christ – Édition 2026</title>
+  <meta name="theme-color" content="#7D0000">
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <!-- ===================== CONNEXION ===================== -->
+  <main class="connexion" id="connexion">
+    <div class="connexion-boite">
+      <p class="surtitre">24 Pour Christ · Édition 2026</p>
+      <h1>Espace organisation</h1>
+      <p class="connexion-texte">Accès réservé à l'équipe d'organisation et à l'équipe d'accueil.</p>
+
+      <form class="formulaire" id="form-connexion" novalidate>
+        <div class="champ">
+          <label for="mdp">Mot de passe</label>
+          <input type="password" id="mdp" autocomplete="current-password" required>
+        </div>
+        <p class="erreur" id="connexion-erreur" role="alert" hidden></p>
+        <button type="submit" class="bouton bouton-rouge bouton-plein" id="btn-connexion">Se connecter</button>
+      </form>
+
+      <p class="connexion-retour"><a href="index.html">Retour au site</a></p>
+    </div>
+  </main>
+
+  <!-- ===================== APPLICATION ===================== -->
+  <div id="application" hidden>
+
+    <header class="admin-entete">
+      <div class="admin-entete-interieur">
+        <div class="admin-marque">
+          <span class="admin-marque-nom">24 Pour Christ</span>
+          <span class="admin-role" id="role-libelle">Organisation</span>
+        </div>
+        <button type="button" class="bouton bouton-contour bouton-petit" id="btn-deconnexion">Déconnexion</button>
+      </div>
+      <nav class="onglets" id="onglets" aria-label="Rubriques">
+        <button type="button" class="onglet" data-vue="tableau" id="onglet-tableau">Tableau de bord</button>
+        <button type="button" class="onglet" data-vue="inscrits" id="onglet-inscrits">Inscrits</button>
+        <button type="button" class="onglet" data-vue="controle" id="onglet-controle">Contrôle d'entrée</button>
+      </nav>
+    </header>
+
+    <main class="admin-contenu">
+
+      <!-- ---------- TABLEAU DE BORD ---------- -->
+      <section class="vue" id="vue-tableau" hidden>
+        <div class="vue-barre">
+          <h1>Tableau de bord</h1>
+          <div class="vue-barre-actions">
+            <span class="maj" id="maj-heure"></span>
+            <button type="button" class="bouton bouton-contour bouton-petit" id="btn-actualiser">Actualiser</button>
+          </div>
+        </div>
+
+        <p class="erreur" id="tableau-erreur" role="alert" hidden></p>
+
+        <div class="chiffres">
+          <div class="chiffre chiffre-principal">
+            <span class="chiffre-etiquette">Inscrits</span>
+            <span class="chiffre-valeur" id="kpi-total">—</span>
+            <span class="chiffre-detail" id="kpi-capacite"></span>
+          </div>
+          <div class="chiffre">
+            <span class="chiffre-etiquette">Hommes</span>
+            <span class="chiffre-valeur" id="kpi-hommes">—</span>
+            <span class="chiffre-detail" id="kpi-hommes-pct"></span>
+          </div>
+          <div class="chiffre">
+            <span class="chiffre-etiquette">Femmes</span>
+            <span class="chiffre-valeur" id="kpi-femmes">—</span>
+            <span class="chiffre-detail" id="kpi-femmes-pct"></span>
+          </div>
+          <div class="chiffre">
+            <span class="chiffre-etiquette">Présents</span>
+            <span class="chiffre-valeur" id="kpi-presents">—</span>
+            <span class="chiffre-detail" id="kpi-presents-pct"></span>
+          </div>
+        </div>
+
+        <div class="remplissage" aria-hidden="true"><div class="remplissage-barre" id="remplissage-barre"></div></div>
+
+        <div class="blocs">
+          <section class="bloc">
+            <h2>Répartition par district</h2>
+            <div id="liste-districts" class="barres"></div>
+          </section>
+
+          <section class="bloc">
+            <h2>Répartition par assemblée</h2>
+            <div id="liste-assemblees" class="barres"></div>
+          </section>
+
+          <section class="bloc">
+            <h2>Tables</h2>
+            <p class="bloc-resume" id="tables-resume"></p>
+            <div class="tables-grille" id="tables-grille"></div>
+          </section>
+
+          <section class="bloc">
+            <h2>Inscriptions par jour</h2>
+            <div id="liste-jours" class="barres"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ---------- LISTE DES INSCRITS ---------- -->
+      <section class="vue" id="vue-inscrits" hidden>
+        <div class="vue-barre">
+          <h1>Inscrits</h1>
+          <div class="vue-barre-actions">
+            <button type="button" class="bouton bouton-contour bouton-petit" id="btn-liste-actualiser">Actualiser</button>
+            <button type="button" class="bouton bouton-rouge bouton-petit" id="btn-export">Exporter en CSV</button>
+          </div>
+        </div>
+
+        <p class="erreur" id="liste-erreur" role="alert" hidden></p>
+
+        <div class="filtres">
+          <div class="champ filtre-recherche">
+            <label for="i-recherche">Rechercher</label>
+            <input type="text" id="i-recherche" placeholder="Nom, prénoms, code ou numéro" autocomplete="off">
+          </div>
+          <div class="champ">
+            <label for="i-genre">Genre</label>
+            <select id="i-genre">
+              <option value="">Tous</option>
+              <option value="Homme">Hommes</option>
+              <option value="Femme">Femmes</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="i-district">District</label>
+            <select id="i-district"><option value="">Tous</option></select>
+          </div>
+          <div class="champ">
+            <label for="i-presence">Présence</label>
+            <select id="i-presence">
+              <option value="">Tous</option>
+              <option value="oui">Présents</option>
+              <option value="non">Absents</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="i-table">Table</label>
+            <input type="text" id="i-table" inputmode="numeric" placeholder="N°" autocomplete="off">
+          </div>
+          <button type="button" class="lien-bouton filtres-reset" id="i-reset">Réinitialiser</button>
+        </div>
+
+        <p class="compte-liste" id="i-compte" aria-live="polite"></p>
+
+        <div class="tableau-conteneur">
+          <table class="tableau" id="i-tableau">
+            <thead>
+              <tr>
+                <th scope="col">N°</th>
+                <th scope="col">Nom et prénoms</th>
+                <th scope="col">Genre</th>
+                <th scope="col">District / assemblée</th>
+                <th scope="col">WhatsApp</th>
+                <th scope="col">Table</th>
+                <th scope="col">Code</th>
+                <th scope="col">Présence</th>
+                <th scope="col"><span class="invisible">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="i-corps"></tbody>
+          </table>
+        </div>
+        <p class="liste-vide" id="i-vide" hidden>Aucun inscrit ne correspond à cette recherche.</p>
+        <div class="liste-suite" id="i-suite" hidden>
+          <button type="button" class="bouton bouton-contour bouton-petit" id="i-plus">Afficher la suite</button>
+        </div>
+      </section>
+
+      <!-- ---------- CONTRÔLE D'ENTRÉE ---------- -->
+      <section class="vue" id="vue-controle" hidden>
+        <div class="vue-barre">
+          <h1>Contrôle d'entrée</h1>
+          <div class="vue-barre-actions">
+            <span class="maj" id="c-compteur"></span>
+          </div>
+        </div>
+
+        <div class="controle">
+          <div class="controle-saisie">
+
+            <section class="bloc">
+              <h2>Scanner un QR code</h2>
+              <div class="scan-zone" id="scan-zone" hidden>
+                <div id="lecteur"></div>
+              </div>
+              <p class="aide" id="scan-message">La caméra ne s'active qu'à votre demande. Le navigateur vous demandera l'autorisation.</p>
+              <div class="scan-boutons">
+                <button type="button" class="bouton bouton-rouge" id="btn-scan">Activer la caméra</button>
+                <button type="button" class="bouton bouton-contour" id="btn-scan-stop" hidden>Arrêter la caméra</button>
+              </div>
+            </section>
+
+            <section class="bloc">
+              <h2>Saisir un code</h2>
+              <form class="saisie-ligne" id="form-code" novalidate>
+                <div class="champ">
+                  <label for="c-code">Code d'invitation</label>
+                  <input type="text" id="c-code" placeholder="24PC-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                </div>
+                <button type="submit" class="bouton bouton-rouge" id="btn-code">Valider</button>
+              </form>
+            </section>
+
+            <section class="bloc">
+              <h2>Chercher par nom</h2>
+              <form class="saisie-ligne" id="form-nom" novalidate>
+                <div class="champ">
+                  <label for="c-nom">Nom, prénoms ou numéro</label>
+                  <input type="text" id="c-nom" placeholder="Au moins 2 lettres" autocomplete="off">
+                </div>
+                <button type="submit" class="bouton bouton-contour" id="btn-nom">Chercher</button>
+              </form>
+              <div class="resultats" id="c-resultats" aria-live="polite"></div>
+            </section>
+
+          </div>
+
+          <div class="controle-fiche">
+            <div class="fiche fiche-attente" id="c-fiche" aria-live="assertive">
+              <p class="fiche-attente-texte">Le résultat du contrôle s'affichera ici.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Cette page a besoin de JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</p>
+  </noscript>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
