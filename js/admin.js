@@ -54,7 +54,7 @@
 
   function numeroAffiche(w) {
     var d = PC.chiffres(w);
-    if (d.length === 13 && d.indexOf('225') === 0) return PC.formatIntl(d);
+    if ((d.length === 13 || d.length === 12) && d.indexOf('225') === 0) return PC.formatIntl(d);
     return d ? '+' + d : '';
   }
 

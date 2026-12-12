@@ -215,7 +215,7 @@
       li.hidden = false;
       lien.textContent = PC.formatIntl(c[0]);
       lien.href = PC.lienTel(c[0]);
-      wa.href = 'https://wa.me/225' + PC.chiffres(c[0]).slice(-10);
+      wa.href = 'https://wa.me/225' + PC.numeroLocal(c[0]);
     });
   }
 

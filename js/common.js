@@ -75,14 +75,22 @@
 
   function chiffres(s) { return String(s || '').replace(/\D/g, ''); }
 
+  // Normalise un numéro ivoirien sur 10 chiffres (rétablit le 0 initial si Google Sheets l'a retiré)
+  function numeroLocal(n) {
+    var d = chiffres(n);
+    if (d.indexOf('00225') === 0 && d.length >= 14) d = d.slice(5);
+    else if (d.indexOf('225') === 0 && d.length >= 12) d = d.slice(3);
+    if (d.length === 9) d = '0' + d;
+    return d.slice(-10);
+  }
+
   // 0768273705 -> 07 68 27 37 05
   function formatLocal(n) {
-    var d = chiffres(n).slice(-10);
-    return d.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+    return numeroLocal(n).replace(/(\d{2})(?=\d)/g, '$1 ').trim();
   }
   // 2250768273705 -> +225 07 68 27 37 05
   function formatIntl(n) { return '+225 ' + formatLocal(n); }
-  function lienTel(n) { return 'tel:+225' + chiffres(n).slice(-10); }
+  function lienTel(n) { return 'tel:+225' + numeroLocal(n); }
 
   function majuscule(s) {
     s = String(s || '');
@@ -170,7 +178,7 @@
   w.PC = {
     post: post, infos: infos,
     lireSession: lireSession, ecrireSession: ecrireSession, effacerSession: effacerSession,
-    esc: esc, chiffres: chiffres, formatLocal: formatLocal, formatIntl: formatIntl, lienTel: lienTel,
+    esc: esc, chiffres: chiffres, numeroLocal: numeroLocal, formatLocal: formatLocal, formatIntl: formatIntl, lienTel: lienTel,
     majuscule: majuscule,
     dateLongue: dateLongue, instantEvenement: instantEvenement, resteAvant: resteAvant,
     dateHeure: dateHeure, heureSeule: heureSeule,
