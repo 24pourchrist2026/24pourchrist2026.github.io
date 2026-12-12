@@ -55,7 +55,9 @@
         <div class="hero-lueur hero-lueur-2"></div>
       </div>
       <div class="conteneur hero-interieur">
-        <img class="hero-logo" src="images/logo.png" alt="24 Pour Christ – Édition 2026" width="560" height="397">
+        <div class="hero-logo-cadre">
+          <img class="hero-logo" src="images/logo.png" alt="24 Pour Christ – Édition 2026" width="560" height="397">
+        </div>
 
         <p class="hero-type">Dîner de gala &nbsp;·&nbsp; Entrée gratuite &nbsp;·&nbsp; Tombola</p>
 
@@ -294,7 +296,12 @@
           <p class="surtitre">Partenaires</p>
           <h2>Ils nous accompagnent</h2>
         </div>
-        <ul class="partenaires" id="liste-partenaires"></ul>
+        <div class="partenaires-carrousel" id="carrousel-partenaires" role="region" aria-roledescription="carrousel" aria-label="Nos partenaires">
+          <div class="partenaires-fenetre" id="fenetre-partenaires">
+            <ul class="partenaires" id="liste-partenaires"></ul>
+          </div>
+          <div class="partenaires-indicateurs" id="indicateurs-partenaires" aria-label="Navigation des partenaires"></div>
+        </div>
       </div>
     </section>
 

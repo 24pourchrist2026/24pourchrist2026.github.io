@@ -164,45 +164,346 @@
     }
   }
 
-  /* ---------- Partenaires ---------- */
-  function afficherPartenaires(liste) {
-    var section = $('partenaires'), ul = $('liste-partenaires');
-    if (!section || !ul) return;
-    ul.innerHTML = '';
-    if (!liste.length) { section.hidden = true; return; }
+  /* ---------- Partenaires (carrousel centré infini) ---------- */
+  var detruireCarrouselPartenaires = null;
 
-    liste.forEach(function (p) {
-      var li = document.createElement('li');
-      var lien = /^https?:\/\//i.test(p.lien || '');
-      var tuile = document.createElement(lien ? 'a' : 'div');
-      tuile.className = 'partenaire-tuile';
-      if (lien) {
-        tuile.href = p.lien;
-        tuile.target = '_blank';
-        tuile.rel = 'noopener';
-        tuile.setAttribute('aria-label', p.nom);
+  function creerTuilePartenaire(p, estClone) {
+    var li = document.createElement('li');
+    if (estClone) li.setAttribute('aria-hidden', 'true');
+    var lien = /^https?:\/\//i.test(p.lien || '');
+    var tuile = document.createElement(lien ? 'a' : 'div');
+    tuile.className = 'partenaire-tuile';
+    if (lien) {
+      tuile.href = p.lien;
+      tuile.target = '_blank';
+      tuile.rel = 'noopener';
+      tuile.setAttribute('aria-label', p.nom);
+      if (estClone) tuile.tabIndex = -1;
+    }
+    function texte() {
+      tuile.innerHTML = '';
+      var s = document.createElement('span');
+      s.className = 'partenaire-texte';
+      s.textContent = p.nom;
+      tuile.appendChild(s);
+    }
+    if (p.logo) {
+      var img = document.createElement('img');
+      img.alt = estClone ? '' : p.nom;
+      img.draggable = false;
+      img.addEventListener('error', texte);
+      img.src = 'images/partenaires/' + p.logo;
+      tuile.appendChild(img);
+    } else {
+      texte();
+    }
+    li.appendChild(tuile);
+    return li;
+  }
+
+  function afficherPartenaires(liste) {
+    var section = $('partenaires');
+    var carrousel = $('carrousel-partenaires');
+    var fenetre = $('fenetre-partenaires');
+    var ul = $('liste-partenaires');
+    var indicateurs = $('indicateurs-partenaires');
+    if (!section || !ul) return;
+
+    if (detruireCarrouselPartenaires) {
+      detruireCarrouselPartenaires();
+      detruireCarrouselPartenaires = null;
+    }
+
+    ul.innerHTML = '';
+    if (indicateurs) indicateurs.innerHTML = '';
+    ul.style.transform = '';
+    ul.classList.remove('sans-transition');
+    if (fenetre) fenetre.classList.remove('est-unique');
+
+    if (!liste.length) {
+      section.hidden = true;
+      return;
+    }
+
+    var n = liste.length;
+    if (n === 1) {
+      var seul = creerTuilePartenaire(liste[0], false);
+      seul.classList.add('est-centre');
+      ul.appendChild(seul);
+      if (fenetre) fenetre.classList.add('est-unique');
+      if (indicateurs) indicateurs.hidden = true;
+      section.hidden = false;
+      return;
+    }
+
+    var CLONES = 2;
+    var i, idx;
+    for (i = -CLONES; i < n + CLONES; i++) {
+      idx = ((i % n) + n) % n;
+      var estClone = i < 0 || i >= n;
+      var item = creerTuilePartenaire(liste[idx], estClone);
+      item.setAttribute('data-pos', String(i + CLONES));
+      ul.appendChild(item);
+    }
+
+    var boutons = [];
+    if (indicateurs) {
+      indicateurs.hidden = false;
+      for (i = 0; i < n; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Afficher ' + (liste[i].nom || ('partenaire ' + (i + 1))));
+        b.setAttribute('data-index', String(i));
+        indicateurs.appendChild(b);
+        boutons.push(b);
       }
-      function texte() {
-        tuile.innerHTML = '';
-        var s = document.createElement('span');
-        s.className = 'partenaire-texte';
-        s.textContent = p.nom;
-        tuile.appendChild(s);
-      }
-      if (p.logo) {
-        var img = document.createElement('img');
-        img.alt = p.nom;
-        img.loading = 'lazy';
-        img.addEventListener('error', texte);
-        img.src = 'images/partenaires/' + p.logo;
-        tuile.appendChild(img);
-      } else {
-        texte();
-      }
-      li.appendChild(tuile);
-      ul.appendChild(li);
-    });
+    }
+
     section.hidden = false;
+
+    var items = Array.prototype.slice.call(ul.children);
+    var pos = CLONES;
+    var timer = null;
+    var enPause = false;
+    var enGlissement = false;
+    var glisseBloqueClic = false;
+    var DELAI = 2400;
+
+    function indexReel() {
+      return (((pos - CLONES) % n) + n) % n;
+    }
+
+    function majEtats() {
+      var reel = indexReel();
+      for (var k = 0; k < items.length; k++) {
+        var li = items[k];
+        var d = k - pos;
+        li.classList.toggle('est-centre', d === 0);
+        li.classList.toggle('est-cote', d === -1 || d === 1);
+      }
+      for (var j = 0; j < boutons.length; j++) {
+        if (j === reel) boutons[j].setAttribute('aria-current', 'true');
+        else boutons[j].removeAttribute('aria-current');
+      }
+    }
+
+    function calculerDecalage(decalagePx) {
+      var fenW = fenetre ? fenetre.clientWidth : ul.parentNode.clientWidth;
+      var itemW = items[0] ? items[0].offsetWidth : 140;
+      var style = window.getComputedStyle(ul);
+      var gap = parseFloat(style.columnGap || style.gap) || 0;
+      var pas = itemW + gap;
+      return (fenW / 2) - (pos * pas + itemW / 2) + (decalagePx || 0);
+    }
+
+    function positionner(sansAnim, decalagePx) {
+      if (sansAnim) ul.classList.add('sans-transition');
+      majEtats();
+      ul.style.transform = 'translate3d(' + calculerDecalage(decalagePx).toFixed(2) + 'px, 0, 0)';
+      if (sansAnim) {
+        void ul.offsetWidth;
+        ul.classList.remove('sans-transition');
+      }
+    }
+
+    function recalerSiClone() {
+      if (pos >= CLONES + n) {
+        pos -= n;
+        positionner(true);
+      } else if (pos < CLONES) {
+        pos += n;
+        positionner(true);
+      }
+    }
+
+    function allerA(nouvellePos) {
+      recalerSiClone();
+      var cible = nouvellePos;
+      if (cible < 1) cible = 1;
+      if (cible > items.length - 2) cible = items.length - 2;
+      pos = cible;
+      positionner(false);
+    }
+
+    function suivant() {
+      recalerSiClone();
+      pos += 1;
+      positionner(false);
+    }
+
+    function precedent() {
+      recalerSiClone();
+      pos -= 1;
+      positionner(false);
+    }
+
+    function arreterAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function demarrerAuto() {
+      arreterAuto();
+      if (enPause || document.hidden) return;
+      timer = setInterval(suivant, DELAI);
+    }
+
+    function onTransitionEnd(e) {
+      if (e.target !== ul || e.propertyName !== 'transform') return;
+      recalerSiClone();
+    }
+
+    function onMouseEnter() {
+      enPause = true;
+      arreterAuto();
+    }
+
+    function onMouseLeave() {
+      enPause = false;
+      demarrerAuto();
+    }
+
+    function onFocusIn() {
+      enPause = true;
+      arreterAuto();
+    }
+
+    function onFocusOut(e) {
+      if (carrousel && e.relatedTarget && carrousel.contains(e.relatedTarget)) return;
+      enPause = false;
+      demarrerAuto();
+    }
+
+    function onClickPiste(e) {
+      if (glisseBloqueClic) {
+        e.preventDefault();
+        glisseBloqueClic = false;
+        return;
+      }
+      var li = e.target && e.target.closest ? e.target.closest('li') : null;
+      if (!li || !ul.contains(li)) return;
+      if (li.classList.contains('est-cote')) {
+        e.preventDefault();
+        var k = items.indexOf(li);
+        if (k !== -1) {
+          allerA(k);
+          demarrerAuto();
+        }
+      }
+    }
+
+    function onClickIndicateurs(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-index]') : null;
+      if (!btn) return;
+      var cibleIdx = parseInt(btn.getAttribute('data-index'), 10);
+      if (isNaN(cibleIdx)) return;
+      recalerSiClone();
+      pos = CLONES + cibleIdx;
+      positionner(false);
+      demarrerAuto();
+    }
+
+    // Gestion tactile sur mobile (glissement horizontal sans gêner le scroll vertical)
+    var debutX = 0, debutY = 0, dx = 0;
+    var axeHorizontal = null;
+
+    function onTouchStart(e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      recalerSiClone();
+      debutX = e.touches[0].clientX;
+      debutY = e.touches[0].clientY;
+      dx = 0;
+      axeHorizontal = null;
+      enGlissement = true;
+      enPause = true;
+      arreterAuto();
+    }
+
+    function onTouchMove(e) {
+      if (!enGlissement || !e.touches || e.touches.length !== 1) return;
+      var curX = e.touches[0].clientX;
+      var curY = e.touches[0].clientY;
+      dx = curX - debutX;
+      var dy = curY - debutY;
+      if (axeHorizontal === null) {
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+          axeHorizontal = Math.abs(dx) > Math.abs(dy);
+        }
+      }
+      if (axeHorizontal) {
+        if (e.cancelable) e.preventDefault();
+        ul.classList.add('sans-transition');
+        ul.style.transform = 'translate3d(' + calculerDecalage(dx).toFixed(2) + 'px, 0, 0)';
+      }
+    }
+
+    function finTactile() {
+      if (!enGlissement) return;
+      enGlissement = false;
+      ul.classList.remove('sans-transition');
+      if (axeHorizontal) {
+        if (Math.abs(dx) > 10) glisseBloqueClic = true;
+        if (dx < -35) suivant();
+        else if (dx > 35) precedent();
+        else positionner(false);
+      }
+      enPause = false;
+      demarrerAuto();
+    }
+
+    function onVisibility() {
+      if (document.hidden) arreterAuto();
+      else demarrerAuto();
+    }
+
+    function onResize() {
+      positionner(true);
+    }
+
+    ul.addEventListener('transitionend', onTransitionEnd);
+    ul.addEventListener('click', onClickPiste);
+    if (indicateurs) indicateurs.addEventListener('click', onClickIndicateurs);
+    if (carrousel) {
+      carrousel.addEventListener('mouseenter', onMouseEnter);
+      carrousel.addEventListener('mouseleave', onMouseLeave);
+      carrousel.addEventListener('focusin', onFocusIn);
+      carrousel.addEventListener('focusout', onFocusOut);
+    }
+    if (fenetre) {
+      fenetre.addEventListener('touchstart', onTouchStart, { passive: true });
+      fenetre.addEventListener('touchmove', onTouchMove, { passive: false });
+      fenetre.addEventListener('touchend', finTactile, { passive: true });
+      fenetre.addEventListener('touchcancel', finTactile, { passive: true });
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('resize', onResize);
+
+    // Placement initial immédiat (sans saut) puis lancement du défilement
+    positionner(true);
+    demarrerAuto();
+
+    detruireCarrouselPartenaires = function () {
+      arreterAuto();
+      ul.removeEventListener('transitionend', onTransitionEnd);
+      ul.removeEventListener('click', onClickPiste);
+      if (indicateurs) indicateurs.removeEventListener('click', onClickIndicateurs);
+      if (carrousel) {
+        carrousel.removeEventListener('mouseenter', onMouseEnter);
+        carrousel.removeEventListener('mouseleave', onMouseLeave);
+        carrousel.removeEventListener('focusin', onFocusIn);
+        carrousel.removeEventListener('focusout', onFocusOut);
+      }
+      if (fenetre) {
+        fenetre.removeEventListener('touchstart', onTouchStart);
+        fenetre.removeEventListener('touchmove', onTouchMove);
+        fenetre.removeEventListener('touchend', finTactile);
+        fenetre.removeEventListener('touchcancel', finTactile);
+      }
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', onResize);
+    };
   }
 
   /* ---------- Contacts ---------- */
